@@ -1,0 +1,1 @@
+class_name BallSpawner extends Marker3D
