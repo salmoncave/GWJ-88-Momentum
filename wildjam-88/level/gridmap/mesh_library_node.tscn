@@ -1,0 +1,121 @@
+[gd_scene load_steps=40 format=3 uid="uid://bo5y61p78g0t4"]
+
+[ext_resource type="PackedScene" uid="uid://cquluivj8r8lc" path="res://level/gridmap/meshes/block-snow-corner-low.fbx" id="1_lijj6"]
+[ext_resource type="PackedScene" uid="uid://cv31k6ld74qmn" path="res://level/gridmap/meshes/block-snow-corner-overhang-low.fbx" id="2_fqdbo"]
+[ext_resource type="PackedScene" uid="uid://gr80spebyqi8" path="res://level/gridmap/meshes/block-snow-corner-overhang.fbx" id="3_dbq3q"]
+[ext_resource type="PackedScene" uid="uid://5dhms6a3sssc" path="res://level/gridmap/meshes/block-snow-corner.fbx" id="4_4ctpq"]
+[ext_resource type="PackedScene" uid="uid://qhmk8k0o1qm" path="res://level/gridmap/meshes/block-snow-curve-half.fbx" id="5_y0lp5"]
+[ext_resource type="PackedScene" uid="uid://fijqt20ixvoo" path="res://level/gridmap/meshes/block-snow-curve-low.fbx" id="6_po7vr"]
+[ext_resource type="PackedScene" uid="uid://cv52g6k88fu2w" path="res://level/gridmap/meshes/block-snow-curve.fbx" id="7_kifrp"]
+[ext_resource type="PackedScene" uid="uid://du6kjwas8semf" path="res://level/gridmap/meshes/block-snow-edge.fbx" id="8_yrnso"]
+[ext_resource type="PackedScene" uid="uid://dqtvh1gf17y6v" path="res://level/gridmap/meshes/block-snow-hexagon.fbx" id="9_igdno"]
+[ext_resource type="PackedScene" uid="uid://dtn5ynqlgcxd2" path="res://level/gridmap/meshes/block-snow-large-slope-narrow.fbx" id="10_iivfk"]
+[ext_resource type="PackedScene" uid="uid://dma6msdt6fu45" path="res://level/gridmap/meshes/block-snow-large-slope-steep-narrow.fbx" id="11_35isd"]
+[ext_resource type="PackedScene" uid="uid://c3asvnn20h83l" path="res://level/gridmap/meshes/block-snow-large-slope-steep.fbx" id="12_7qfch"]
+[ext_resource type="PackedScene" uid="uid://bky530oww00vh" path="res://level/gridmap/meshes/block-snow-large-slope.fbx" id="13_pyffi"]
+[ext_resource type="PackedScene" uid="uid://c2m78axl353u6" path="res://level/gridmap/meshes/block-snow-large-tall.fbx" id="14_g1bmx"]
+[ext_resource type="PackedScene" uid="uid://igdpk8v451nl" path="res://level/gridmap/meshes/block-snow-large.fbx" id="15_buk4t"]
+[ext_resource type="PackedScene" uid="uid://cfg5v1yjiiyfa" path="res://level/gridmap/meshes/block-snow-long.fbx" id="16_242ex"]
+[ext_resource type="PackedScene" uid="uid://dw0tmsa6e4l1h" path="res://level/gridmap/meshes/block-snow-low-hexagon.fbx" id="17_ayl3y"]
+[ext_resource type="PackedScene" uid="uid://bxsww5685vpve" path="res://level/gridmap/meshes/block-snow-low-large.fbx" id="18_rxk5j"]
+[ext_resource type="PackedScene" uid="uid://bqdmlvm77swu2" path="res://level/gridmap/meshes/block-snow-low-long.fbx" id="19_0vyan"]
+[ext_resource type="PackedScene" uid="uid://b6ndw4erdogvg" path="res://level/gridmap/meshes/block-snow-low-narrow.fbx" id="20_2iogn"]
+[ext_resource type="PackedScene" uid="uid://dsoin4x1btx07" path="res://level/gridmap/meshes/block-snow-low.fbx" id="21_jtcmx"]
+[ext_resource type="PackedScene" uid="uid://xhuxuxq0my3j" path="res://level/gridmap/meshes/block-snow-narrow.fbx" id="22_bfyig"]
+[ext_resource type="PackedScene" uid="uid://cyrf8i2dpd7tt" path="res://level/gridmap/meshes/block-snow-overhang-corner.fbx" id="23_h5u3e"]
+[ext_resource type="PackedScene" uid="uid://bejxnom7ke41v" path="res://level/gridmap/meshes/block-snow-overhang-edge.fbx" id="24_p0ao2"]
+[ext_resource type="PackedScene" uid="uid://dy8u5a8478yub" path="res://level/gridmap/meshes/block-snow-overhang-hexagon.fbx" id="25_2x6wl"]
+[ext_resource type="PackedScene" uid="uid://bbynk7wkduyb0" path="res://level/gridmap/meshes/block-snow-overhang-large-slope-narrow.fbx" id="26_qcqyh"]
+[ext_resource type="PackedScene" uid="uid://bm27wcuupytbn" path="res://level/gridmap/meshes/block-snow-overhang-large-slope-steep-narrow.fbx" id="27_f0pgb"]
+[ext_resource type="PackedScene" uid="uid://ctqo7ftdfpfdc" path="res://level/gridmap/meshes/block-snow-overhang-large-slope-steep.fbx" id="28_urb7v"]
+[ext_resource type="PackedScene" uid="uid://cbblxp0ovug5j" path="res://level/gridmap/meshes/block-snow-overhang-large-slope.fbx" id="29_4vyd2"]
+[ext_resource type="PackedScene" uid="uid://bj172bdbcnslw" path="res://level/gridmap/meshes/block-snow-overhang-large-tall.fbx" id="30_btnl8"]
+[ext_resource type="PackedScene" uid="uid://df07rflrfdmnq" path="res://level/gridmap/meshes/block-snow-overhang-large.fbx" id="31_iekht"]
+[ext_resource type="PackedScene" uid="uid://cl1f8d217k7nm" path="res://level/gridmap/meshes/block-snow-overhang-long.fbx" id="32_c1ido"]
+[ext_resource type="PackedScene" uid="uid://pb1tkbkdmg6y" path="res://level/gridmap/meshes/block-snow-overhang-low-hexagon.fbx" id="33_lomwa"]
+[ext_resource type="PackedScene" uid="uid://oawoyjjbds80" path="res://level/gridmap/meshes/block-snow-overhang-low-large.fbx" id="34_5mico"]
+[ext_resource type="PackedScene" uid="uid://byi1ij6pu0ocj" path="res://level/gridmap/meshes/block-snow-overhang-low-long.fbx" id="35_t7aw2"]
+[ext_resource type="PackedScene" uid="uid://dntpj3qdgi6sw" path="res://level/gridmap/meshes/block-snow-overhang-low-narrow.fbx" id="36_upf73"]
+[ext_resource type="PackedScene" uid="uid://beqf7l7cng7hb" path="res://level/gridmap/meshes/block-snow-overhang-low.fbx" id="37_5tfjp"]
+[ext_resource type="PackedScene" uid="uid://do1pseinb3b4c" path="res://level/gridmap/meshes/block-snow-overhang-narrow.fbx" id="38_72stt"]
+[ext_resource type="PackedScene" uid="uid://c3620cnn6g7h5" path="res://level/gridmap/meshes/block-snow.fbx" id="39_03qwl"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="block-snow-corner-low" parent="." instance=ExtResource("1_lijj6")]
+
+[node name="block-snow-corner-overhang-low" parent="." instance=ExtResource("2_fqdbo")]
+
+[node name="block-snow-corner-overhang" parent="." instance=ExtResource("3_dbq3q")]
+
+[node name="block-snow-corner" parent="." instance=ExtResource("4_4ctpq")]
+
+[node name="block-snow-curve-half" parent="." instance=ExtResource("5_y0lp5")]
+
+[node name="block-snow-curve-low" parent="." instance=ExtResource("6_po7vr")]
+
+[node name="block-snow-curve" parent="." instance=ExtResource("7_kifrp")]
+
+[node name="block-snow-edge" parent="." instance=ExtResource("8_yrnso")]
+
+[node name="block-snow-hexagon" parent="." instance=ExtResource("9_igdno")]
+
+[node name="block-snow-large-slope-narrow" parent="." instance=ExtResource("10_iivfk")]
+
+[node name="block-snow-large-slope-steep-narrow" parent="." instance=ExtResource("11_35isd")]
+
+[node name="block-snow-large-slope-steep" parent="." instance=ExtResource("12_7qfch")]
+
+[node name="block-snow-large-slope" parent="." instance=ExtResource("13_pyffi")]
+
+[node name="block-snow-large-tall" parent="." instance=ExtResource("14_g1bmx")]
+
+[node name="block-snow-large" parent="." instance=ExtResource("15_buk4t")]
+
+[node name="block-snow-long" parent="." instance=ExtResource("16_242ex")]
+
+[node name="block-snow-low-hexagon" parent="." instance=ExtResource("17_ayl3y")]
+
+[node name="block-snow-low-large" parent="." instance=ExtResource("18_rxk5j")]
+
+[node name="block-snow-low-long" parent="." instance=ExtResource("19_0vyan")]
+
+[node name="block-snow-low-narrow" parent="." instance=ExtResource("20_2iogn")]
+
+[node name="block-snow-low" parent="." instance=ExtResource("21_jtcmx")]
+
+[node name="block-snow-narrow" parent="." instance=ExtResource("22_bfyig")]
+
+[node name="block-snow-overhang-corner" parent="." instance=ExtResource("23_h5u3e")]
+
+[node name="block-snow-overhang-edge" parent="." instance=ExtResource("24_p0ao2")]
+
+[node name="block-snow-overhang-hexagon" parent="." instance=ExtResource("25_2x6wl")]
+
+[node name="block-snow-overhang-large-slope-narrow" parent="." instance=ExtResource("26_qcqyh")]
+
+[node name="block-snow-overhang-large-slope-steep-narrow" parent="." instance=ExtResource("27_f0pgb")]
+
+[node name="block-snow-overhang-large-slope-steep" parent="." instance=ExtResource("28_urb7v")]
+
+[node name="block-snow-overhang-large-slope" parent="." instance=ExtResource("29_4vyd2")]
+
+[node name="block-snow-overhang-large-tall" parent="." instance=ExtResource("30_btnl8")]
+
+[node name="block-snow-overhang-large" parent="." instance=ExtResource("31_iekht")]
+
+[node name="block-snow-overhang-long" parent="." instance=ExtResource("32_c1ido")]
+
+[node name="block-snow-overhang-low-hexagon" parent="." instance=ExtResource("33_lomwa")]
+
+[node name="block-snow-overhang-low-large" parent="." instance=ExtResource("34_5mico")]
+
+[node name="block-snow-overhang-low-long" parent="." instance=ExtResource("35_t7aw2")]
+
+[node name="block-snow-overhang-low-narrow" parent="." instance=ExtResource("36_upf73")]
+
+[node name="block-snow-overhang-low" parent="." instance=ExtResource("37_5tfjp")]
+
+[node name="block-snow-overhang-narrow" parent="." instance=ExtResource("38_72stt")]
+
+[node name="block-snow" parent="." instance=ExtResource("39_03qwl")]

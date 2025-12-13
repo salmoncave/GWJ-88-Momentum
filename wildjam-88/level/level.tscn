@@ -1,12 +1,80 @@
-[gd_scene load_steps=3 format=3 uid="uid://bq6l14mwdukbi"]
+[gd_scene load_steps=11 format=3 uid="uid://bq6l14mwdukbi"]
 
 [ext_resource type="Script" uid="uid://cla62be8vekh5" path="res://level/level.gd" id="1_7lnir"]
 [ext_resource type="Script" uid="uid://cqatu3ewyxy57" path="res://level/ball_spawner.gd" id="2_5gx2l"]
+[ext_resource type="MeshLibrary" uid="uid://b4m5pvkop32u7" path="res://level/gridmap/mesh_library.tres" id="2_qohg2"]
+[ext_resource type="PackedScene" uid="uid://bk3jfu8vo8pmb" path="res://ball/ball.tscn" id="4_ktfr2"]
+[ext_resource type="Script" uid="uid://c5trjsds1wrq5" path="res://level/level_input_controller.gd" id="4_vkbyq"]
+[ext_resource type="Script" uid="uid://b7yyhcakcpjeh" path="res://level/tilt_root.gd" id="6_44x8d"]
+[ext_resource type="Script" uid="uid://h0ul5tum3m12" path="res://level/camera_root.gd" id="7_ivpvi"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ktfr2"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_44x8d"]
+sky_material = SubResource("ProceduralSkyMaterial_ktfr2")
+
+[sub_resource type="Environment" id="Environment_ivpvi"]
+background_mode = 2
+sky = SubResource("Sky_44x8d")
+tonemap_mode = 2
+glow_enabled = true
 
 [node name="Level" type="Node3D"]
 script = ExtResource("1_7lnir")
 
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_ivpvi")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
 [node name="GridMap" type="GridMap" parent="."]
+visible = false
+mesh_library = ExtResource("2_qohg2")
+cell_size = Vector3(1, 0.5, 1)
 
 [node name="BallSpawner" type="Marker3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
 script = ExtResource("2_5gx2l")
+_ball_packed_scene = ExtResource("4_ktfr2")
+
+[node name="LevelInputController" type="Node3D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("4_vkbyq")
+
+[node name="TiltRoot" type="Node3D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("6_44x8d")
+_reset_tilt_speed = 30.0
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="TiltRoot"]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="TiltRoot/CSGCombiner3D"]
+size = Vector3(10, 1, 10)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="TiltRoot/CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -64.31579)
+size = Vector3(30, 1, 30)
+
+[node name="CameraRoot" type="Node3D" parent="." node_paths=PackedStringArray("camera", "follow_target")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+script = ExtResource("7_ivpvi")
+is_active = false
+camera = NodePath("SpringArm3D/Camera3D")
+follow_target = NodePath("../BallSpawner")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraRoot"]
+spring_length = 3.0
+
+[node name="Camera3D" type="Camera3D" parent="CameraRoot/SpringArm3D"]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 2, 0)
+
+[node name="FreeCam" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.6665845, 0.74542946, 0, -0.74542946, 0.6665845, 0, 46.343735, 19.90306)
+current = true
