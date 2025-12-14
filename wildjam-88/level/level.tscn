@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://bq6l14mwdukbi"]
+[gd_scene load_steps=16 format=3 uid="uid://bq6l14mwdukbi"]
 
 [ext_resource type="Script" uid="uid://cla62be8vekh5" path="res://level/level.gd" id="1_7lnir"]
 [ext_resource type="Script" uid="uid://cqatu3ewyxy57" path="res://level/ball_spawner.gd" id="2_5gx2l"]
@@ -21,6 +21,21 @@ sky = SubResource("Sky_44x8d")
 tonemap_mode = 2
 glow_enabled = true
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ivpvi"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ivpvi"]
+size = Vector3(15, 10, 30)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0v1st"]
+size = Vector3(50, 10, 50)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ivpvi"]
+albedo_color = Color(0, 0.36862746, 1, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_0v1st"]
+material = SubResource("StandardMaterial3D_ivpvi")
+size = Vector2(10000, 10000)
+
 [node name="Level" type="Node3D"]
 script = ExtResource("1_7lnir")
 
@@ -38,7 +53,7 @@ cell_size = Vector3(1, 0.5, 1)
 
 [node name="BallSpawner" type="Marker3D" parent="."]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 70)
 script = ExtResource("2_5gx2l")
 _ball_packed_scene = ExtResource("4_ktfr2")
 
@@ -48,33 +63,67 @@ script = ExtResource("4_vkbyq")
 
 [node name="TiltRoot" type="Node3D" parent="."]
 unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -60)
 script = ExtResource("6_44x8d")
-_reset_tilt_speed = 30.0
+_input_tilt_speed = 15.0
+_reset_tilt_speed = 5.0
 
-[node name="CSGCombiner3D" type="CSGCombiner3D" parent="TiltRoot"]
-use_collision = true
+[node name="PosRoot" type="Node3D" parent="TiltRoot"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 60)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="TiltRoot/CSGCombiner3D"]
-size = Vector3(10, 1, 10)
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="TiltRoot/PosRoot"]
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="TiltRoot/CSGCombiner3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -64.31579)
-size = Vector3(30, 1, 30)
+[node name="CSGBox3D" type="CSGBox3D" parent="TiltRoot/PosRoot/CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 60)
+size = Vector3(15, 5, 30)
+
+[node name="StaticBody3D2" type="RigidBody3D" parent="TiltRoot/PosRoot/CSGCombiner3D/CSGBox3D"]
+physics_material_override = SubResource("PhysicsMaterial_ivpvi")
+gravity_scale = 0.0
+can_sleep = false
+freeze = true
+freeze_mode = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TiltRoot/PosRoot/CSGCombiner3D/CSGBox3D/StaticBody3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.5, 0)
+shape = SubResource("BoxShape3D_ivpvi")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="TiltRoot/PosRoot/CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, -60.748566)
+size = Vector3(50, 5, 50)
+
+[node name="StaticBody3D2" type="RigidBody3D" parent="TiltRoot/PosRoot/CSGCombiner3D/CSGBox3D2"]
+physics_material_override = SubResource("PhysicsMaterial_ivpvi")
+gravity_scale = 0.0
+can_sleep = false
+freeze = true
+freeze_mode = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TiltRoot/PosRoot/CSGCombiner3D/CSGBox3D2/StaticBody3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.5, 0)
+shape = SubResource("BoxShape3D_0v1st")
 
 [node name="CameraRoot" type="Node3D" parent="." node_paths=PackedStringArray("camera", "follow_target")]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30, 0)
 script = ExtResource("7_ivpvi")
-is_active = false
 camera = NodePath("SpringArm3D/Camera3D")
 follow_target = NodePath("../BallSpawner")
+_camera_follow_offset = Vector3(0, 30, 0)
+_camera_rotate_speed = 25.0
 
 [node name="SpringArm3D" type="SpringArm3D" parent="CameraRoot"]
-spring_length = 3.0
+spring_length = 20.0
 
 [node name="Camera3D" type="Camera3D" parent="CameraRoot/SpringArm3D"]
 transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 2, 0)
+current = true
 
 [node name="FreeCam" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.6665845, 0.74542946, 0, -0.74542946, 0.6665845, 0, 46.343735, 19.90306)
+transform = Transform3D(1, 0, 0, 0, 0.1349028, 0.9908588, 0, -0.9908588, 0.1349028, 0, 132.26517, 19.90306)
 current = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -500, -65.679)
+mesh = SubResource("PlaneMesh_0v1st")
